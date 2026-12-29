@@ -50,7 +50,7 @@ Fonts and Colors 設定，所以之後打開查詢視窗不會換一套顏色。
 
 字型、字級、底色與前景全部跟著那一份設定，**不以「有沒有檢視」當條件**。以檢視存在與否分岔的
 那一版在沒有查詢視窗時改用自己的字級，症狀是同一份 SQL 在開查詢視窗前後大小會變。
-問不到時才退回 `SqlAssistChrome.CodeFont` 與 `DefaultMetrics.Body`——同一組值也是唯讀檢視
+問不到或字型打不開時才退回 `SqlAssistChrome.CodeFont` 與 `DefaultMetrics.Body`——同一組值也是唯讀檢視
 建立時套的那一組，因此文件建好前後不會跳動；不另寫只有這裡看得到的字級常數。
 
 底色缺檢視時改問 `IEditorFormatMap` 的 **Plain Text** 那一格——編輯器的底色畫在檢視上而不在文字上，

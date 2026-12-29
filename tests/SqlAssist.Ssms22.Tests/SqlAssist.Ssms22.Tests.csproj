@@ -144,6 +144,7 @@
     <Compile Include="..\..\src\SqlAssist.Ssms22\UI\SqlTextColumn.cs" Link="Product\UI\SqlTextColumn.cs" />
     <Compile Include="..\..\src\SqlAssist.Ssms22\UI\SqlReaderColumn.cs" Link="Product\UI\SqlReaderColumn.cs" />
     <Compile Include="..\..\src\SqlAssist.Ssms22\UI\SqlGridHeader.cs" Link="Product\UI\SqlGridHeader.cs" />
+    <Compile Include="..\..\src\SqlAssist.Ssms22\UI\SqlFonts.cs" Link="Product\UI\SqlFonts.cs" />
     <Compile Include="..\..\src\SqlAssist.Ssms22\UI\SqlTextWidth.cs" Link="Product\UI\SqlTextWidth.cs" />
     <Compile Include="..\..\src\SqlAssist.Ssms22\Preview\SqlPreviewColumn.cs" Link="Product\Preview\SqlPreviewColumn.cs" />
     <Compile Include="..\..\src\SqlAssist.Ssms22\Preview\SqlPreviewGrid.cs" Link="Product\Preview\SqlPreviewGrid.cs" />

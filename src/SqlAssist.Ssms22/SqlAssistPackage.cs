@@ -99,7 +99,12 @@ public sealed class SqlAssistPackage : AsyncPackage
             SqlAssistRuntimeState.MarkPackageReady();
             // 每天最多連網一次，而且只有真的有新版才跳出提醒；背景進行，不擋載入。
             SqlAssistUpdateCheckCommand.ScheduleStartupCheck(this);
-            SqlAssistDiagnostics.WriteAlways($"AsyncPackage {PackageVersion} 已載入，工具選單已註冊");
+            SqlAssistDiagnostics.WriteAlways($"AsyncPackage {PackageVersion} 已載入，工具選單已註冊；" +
+                $"介面字型 {SqlAssistChrome.InterfaceFont.Source}，程式碼字型 {SqlAssistChrome.CodeFont.Source}");
+            foreach (var failure in SqlFonts.Failures)
+            {
+                SqlAssistDiagnostics.WriteAlways($"字型 {failure.Key} 打不開，已略過：{failure.Value}");
+            }
         }
         catch (Exception exception)
         {

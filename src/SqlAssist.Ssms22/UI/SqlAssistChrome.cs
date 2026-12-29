@@ -41,10 +41,10 @@ internal enum SqlActionTone { Neutral, Danger, Favorite }
 internal static partial class SqlAssistChrome
 {
     /// <summary>介面字型；沒有 Variable 字族的機器會退回 Segoe UI。</summary>
-    public static readonly FontFamily InterfaceFont = new("Segoe UI Variable Text, Segoe UI");
+    public static readonly FontFamily InterfaceFont = SqlFonts.Create("Segoe UI Variable Text", "Segoe UI");
 
     /// <summary>程式碼字型；等寬才對得起 SQL 的縮排。</summary>
-    public static readonly FontFamily CodeFont = new("Cascadia Mono, Consolas, Courier New");
+    public static readonly FontFamily CodeFont = SqlFonts.Create("Cascadia Mono", "Consolas", "Courier New");
 
     /// <summary>與 DWM 圓角搭配的內圓角，比外框小一級才不會看起來腫。</summary>
     public const double InnerRadius = 5;

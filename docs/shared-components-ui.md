@@ -9,7 +9,8 @@
 | 停駐工具窗主從區（明細的名稱由 `MasterDetailLabels` 給） | `Ssms22/UI/MasterDetailView.cs` |
 | 範圍工具列：上層幾群範圍、下層輸入列 | `Ssms22/UI/SqlScopeToolbar.cs` |
 | 伺服器／資料庫範圍列與套用查詢視窗連線（SQL Search、資料字典） | `Ssms22/Connections/SqlCatalogScopeBar.cs` |
-| 字型、基本控制項、資訊列、分頁（含右側工具 `TabStripTrailing`）、淡入與動作色調 | `Ssms22/UI/SqlAssistChrome.cs` |
+| 字型的備援與試載 | `Ssms22/UI/SqlFonts.cs` |
+| 基本控制項、資訊列、分頁（含右側工具 `TabStripTrailing`）、淡入與動作色調 | `Ssms22/UI/SqlAssistChrome.cs` |
 | 樣板零件：置中、停用淡出、勾選框／單選鈕、膠囊外框、單行程式碼、清單容器、縮放回饋 `PlayPop` | `Ssms22/UI/SqlAssistChrome.Parts.cs` |
 | 膠囊與分頁標籤（分頁一律由 `SqlAssistChrome.CreateTab` 建） | `Ssms22/UI/SqlPill.cs`、`SqlTabHeader.cs` |
 | 清單列、標頭骨架、右緣操作層、窄版降級與寬度門檻 | `Ssms22/UI/SqlAssistChrome.Rows.cs`、`SqlRowLayout.cs` |
@@ -22,7 +23,7 @@
 | Chevron、圖示按鈕／開關、兩級分隔線、工具列；卡片樣式與進退場 | `Ssms22/UI/SqlAssistChrome.Buttons.cs`、`SqlAssistChrome.Cards.cs` |
 | 卡片清單的鍵盤、滑鼠、續頁與頁尾 | `Ssms22/UI/SqlCardList.cs`、頁尾 `SqlListPager.cs` |
 | 清單多選：以 Id 為鍵的勾選、錨點、全部符合、動作派送、勾選欄與外觀 | `Ssms22/UI/SqlCardSelection.cs`（清單端 `SqlCardListBase.EnableSelection`）、`SqlRowCheck.cs`、`SqlAssistChrome.Selection.cs` |
-| 蓋在輸入列上的選取工具列（筆數、全選、動作、進度） | `Ssms22/UI/SqlSelectionBar.cs` |
+| 選取工具列（筆數、全選、動作、進度） | `Ssms22/UI/SqlSelectionBar.cs` |
 | 剪貼簿寫入純文字或 TSV＋HTML、鎖住時重試 | `Ssms22/UI/SqlClipboard.cs`；在同一個視窗的狀態列說結果用 `SqlStatusCopy` |
 | 列操作的外觀、繫結路徑與分隔（卡片、結果列、時間軸、工具列與選單同一份） | `Ssms22/UI/SqlRowCommand.cs`；建按鈕在 `SqlAssistChrome.Commands.cs`，選單在 `SqlAssistChrome.Menus.cs` |
 | 可選取列與膠囊的停駐、選取、焦點，以及淡入滑入 | `SqlAssistChrome.Parts.cs` 的 `AddSelectableStates`、`FadeAndSlide` |
@@ -46,6 +47,6 @@
 | 浮層的圓角與柔影 | `Ssms22/UI/SqlAssistChrome.Surfaces.cs` |
 | 通知內容、活動期限、全域控制器、右下浮層與提醒按鈕派送 | `Ssms22/Notifications/NotificationPresenter.cs`、`NotificationLifecycle.cs`、`NotificationIslandController.cs`、`NotificationOverlay.cs`、`NotificationActionRouter.cs` |
 
-新清單接上多選照 SQL Memory 與 SQL Search 的做法：列實作 `ISqlCheckableRow`，樣板以
+新清單接上多選：列實作 `ISqlCheckableRow`，樣板以
 `WrapWithRowCheck` 包起來並呼叫 `RevealRowCheck`，卡片樣式開 `checkable`，宿主建一份
 `SqlCardSelection` 交給清單與 `SqlSelectionBar`，再加自己的 `SqlSelectionAction`。

@@ -79,8 +79,8 @@ internal sealed class SqlScriptTheme : IDisposable
 
     private void Refresh()
     {
-        // 問不到編輯器時才用這一組；CodeFont 自己就帶著 Cascadia Mono → Consolas → Courier New 的
-        // 退路，字級沿用自製介面的內文字級，不另寫一個只有這裡看得到的數字。
+        // 問不到編輯器、或編輯器的字型打不開時才用這一組；字級沿用自製介面的內文字級，
+        // 不另寫一個只有這裡看得到的數字。
         var font = SqlAssistChrome.CodeFont;
         var fontSize = SqlAssistChrome.DefaultMetrics.Body;
         var shell = (
@@ -118,7 +118,7 @@ internal sealed class SqlScriptTheme : IDisposable
             // 外觀類別，沒有時問的是「Text Editor」類別本身，兩邊都是使用者替編輯器設的那個字型與字級。
             // 以「有沒有檢視」當條件的那一版在沒有查詢視窗時改用自己的字級，症狀是同一份 SQL
             // 在開查詢視窗前後大小會變。
-            if (!defaults.TypefaceEmpty)
+            if (!defaults.TypefaceEmpty && SqlFonts.IsUsable(defaults.Typeface.FontFamily))
             {
                 font = defaults.Typeface.FontFamily;
             }

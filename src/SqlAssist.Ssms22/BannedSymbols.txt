@@ -1,1 +1,2 @@
 M:System.Windows.Window.GetWindow(System.Windows.DependencyObject);編輯器（HwndHost）與 Popup 裡的元素會拿到 null，改用 SsmsWindows.WindowOf
+M:System.Windows.Media.FontFamily.#ctor(System.String);登記著卻打不開的字型會讓 SSMS 關閉，改用 SqlFonts.Create

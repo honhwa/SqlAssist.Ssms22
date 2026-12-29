@@ -58,9 +58,10 @@ Titlebar 回答「這是哪個工具」，內容第一列只放**新的資訊**�
 混合，主要動作與選取由主題強調色推導，並檢查文字對比。不得在功能目錄複製樣板、硬寫 RGB，或讓 Windows
 預設控制項在 SSMS 深色主題露出白底。
 
-- 介面字型：`Segoe UI Variable Text`，回退 `Segoe UI`；獨立的 SQL／JSON／XML 編輯區用
-  `Cascadia Mono`，再回退 `Consolas`。物件預覽的指令碼分頁例外，跟隨 SSMS 編輯器字型
-  與字級，方便並排比對。
+- 字型只取 `SqlAssistChrome.InterfaceFont` 與 `CodeFont`（獨立的 SQL／JSON／XML 編輯區）；
+  物件預覽的指令碼分頁跟隨 SSMS 編輯器字型與字級，方便並排比對。
+- **禁止**直接 `new FontFamily`，一律 `SqlFonts.Create`，借來的字型先問 `SqlFonts.IsUsable`：
+  WPF 只跳過沒安裝的字型，登記著卻打不開的會在排版時關掉整個 SSMS。
 - 對話框固定用 `DefaultMetrics`；只有貼著編輯器的預覽內容跟隨 `preview.fontSize`。
   標題列控制項固定 12，不被內容字級擠大。
 - 強調色只給真正的焦點、選取與稀少的重要狀態。主索引鍵已是預覽中的強調；一般旗標
